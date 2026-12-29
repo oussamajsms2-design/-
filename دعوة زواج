@@ -1,0 +1,547 @@
+```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>دعوة زفاف | Hamza &amp; Naima</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Arabic & French Luxury Pairing -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@300;400;500;600;700&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            amiri: ['"Amiri"', 'serif'],
+            ruqaa: ['"Aref Ruqaa"', 'serif'],
+            cairo: ['"Cairo"', 'sans-serif'],
+            script: ['"Great Vibes"', '"Alex Brush"', 'cursive'],
+            playfair: ['"Playfair Display"', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --burgundy: #4a0814;
+      --burgundy-dark: #2c040b;
+      --burgundy-light: #691020;
+      --ivory: #f6f1e7;
+      --ivory-pure: #fdfbf7;
+      --gold: #c6a46c;
+      --gold-dark: #9e7b42;
+      --gold-light: #e7cfa1;
+      --text-dark: #2d1b1e;
+      --ar-display-font: "Aref Ruqaa", serif;
+      --ar-body-font: "Amiri", serif;
+    }
+
+    /* Themes */
+    [data-theme="burgundy"] {
+      --burgundy: #4a0814;
+      --burgundy-dark: #2b030a;
+      --burgundy-light: #6b1121;
+      --gold: #c6a46c;
+      --gold-dark: #9a773f;
+      --gold-light: #ead4aa;
+    }
+    [data-theme="emerald"] {
+      --burgundy: #0d3328;
+      --burgundy-dark: #071f18;
+      --burgundy-light: #164c3c;
+      --gold: #d1b06b;
+      --gold-dark: #9f7e3d;
+      --gold-light: #f0d9a3;
+    }
+    [data-theme="navy"] {
+      --burgundy: #0f203d;
+      --burgundy-dark: #081224;
+      --burgundy-light: #1c3561;
+      --gold: #c9a96e;
+      --gold-dark: #96763d;
+      --gold-light: #ecd7ad;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--burgundy-dark);
+      color: var(--text-dark);
+      font-family: "Cairo", sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Velvet Damascus / Subtle Texture Background */
+    .velvet-bg {
+      background-color: var(--burgundy);
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.04) 0%, transparent 45%),
+        radial-gradient(circle at 80% 80%, rgba(0, 0, 0, 0.32) 0%, transparent 50%),
+        repeating-linear-gradient(
+          45deg,
+          rgba(255, 255, 255, 0.014) 0px,
+          rgba(255, 255, 255, 0.014) 2px,
+          transparent 2px,
+          transparent 10px
+        );
+    }
+
+    .ivory-paper {
+      background-color: var(--ivory);
+      background-image:
+        radial-gradient(rgba(198, 164, 108, 0.09) 1px, transparent 1px),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.5), rgba(246, 241, 231, 0.92));
+      background-size: 26px 26px, 100% 100%;
+    }
+
+    /* Envelope Opening Screen */
+    #envelope-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.9s ease, transform 0.9s ease, visibility 0.9s ease;
+    }
+
+    #envelope-screen.opened {
+      opacity: 0;
+      transform: scale(1.06);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .envelope-wrapper {
+      position: relative;
+      width: min(90vw, 400px);
+      aspect-ratio: 1.48 / 1;
+      cursor: pointer;
+      perspective: 1200px;
+      filter: drop-shadow(0 28px 40px rgba(0, 0, 0, 0.55));
+      transition: transform 0.4s ease;
+    }
+
+    .envelope-wrapper:hover {
+      transform: translateY(-4px) scale(1.01);
+    }
+
+    .envelope-body {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(145deg, #fbf7f0 0%, #ede4d3 100%);
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid rgba(198, 164, 108, 0.35);
+    }
+
+    /* Side & Bottom Folds */
+    .env-fold-left {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, rgba(160, 138, 104, 0.14), transparent 45%);
+      clip-path: polygon(0 0, 52% 52%, 0 100%);
+    }
+    .env-fold-right {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to left, rgba(160, 138, 104, 0.14), transparent 45%);
+      clip-path: polygon(100% 0, 48% 52%, 100% 100%);
+    }
+    .env-fold-bottom {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, #ebe0cd, #f7f1e7);
+      clip-path: polygon(0 100%, 50% 46%, 100% 100%);
+      border-top: 1px solid rgba(198, 164, 108, 0.25);
+    }
+
+    /* Top Flap */
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 62%;
+      transform-origin: top center;
+      transition: transform 0.85s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 4;
+      filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.14));
+    }
+
+    .envelope-wrapper.is-opening .envelope-flap {
+      transform: rotateX(175deg);
+    }
+
+    /* Gold Wax Seal */
+    .wax-seal {
+      background: radial-gradient(circle at 32% 28%, #f2dfb3 0%, #c6a46c 42%, #8e6c33 82%, #725423 100%);
+      box-shadow:
+        0 6px 14px rgba(0, 0, 0, 0.35),
+        inset 0 2px 4px rgba(255, 255, 255, 0.55),
+        inset 0 -3px 6px rgba(70, 48, 15, 0.45);
+      border: 2px solid rgba(255, 240, 200, 0.45);
+      position: relative;
+    }
+
+    .wax-seal::after {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border-radius: 9999px;
+      border: 1px solid rgba(90, 62, 18, 0.38);
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.4);
+    }
+
+    .envelope-wrapper.is-opening .seal-btn {
+      transform: translate(-50%, -50%) scale(0.75);
+      opacity: 0;
+      transition: all 0.45s ease;
+    }
+
+    /* Gold Vinyl Disc */
+    .vinyl-disc {
+      background:
+        repeating-radial-gradient(
+          circle at center,
+          rgba(110, 82, 34, 0.16) 0px,
+          rgba(110, 82, 34, 0.16) 1px,
+          transparent 2px,
+          transparent 5px
+        ),
+        conic-gradient(
+          from 0deg,
+          #e8d1a0,
+          #b8914c,
+          #f2e0b6,
+          #9f7b3b,
+          #e8d1a0
+        );
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .spinning {
+      animation: spinSlow 7s linear infinite;
+    }
+
+    /* Arch Top Card */
+    .arch-card {
+      border-top-left-radius: 999px;
+      border-top-right-radius: 999px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+      border: 1px solid rgba(198, 164, 108, 0.45);
+    }
+
+    /* Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.85s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Dynamic Fonts */
+    .font-ar-display {
+      font-family: var(--ar-display-font);
+    }
+    .font-ar-body {
+      font-family: var(--ar-body-font);
+    }
+
+    /* Subtle pulse on open text */
+    @keyframes gentlePulse {
+      0%, 100% { opacity: 0.78; transform: translateY(0); }
+      50% { opacity: 1; transform: translateY(-2px); }
+    }
+    .pulse-text {
+      animation: gentlePulse 2.6s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#c6a46c]/30">
+
+  <!-- ========================================================= -->
+  <!-- 1. OPENING SCREEN: IVORY ENVELOPE WITH GOLD WAX SEAL      -->
+  <!-- ========================================================= -->
+  <div id="envelope-screen" class="velvet-bg px-4">
+    <div class="text-center mb-6">
+      <p class="font-script text-3xl sm:text-4xl text-[#e7cfa1]/90 tracking-wide" dir="ltr">
+        Invitation de Mariage
+      </p>
+    </div>
+
+    <!-- Interactive Envelope -->
+    <div id="envelope-wrapper" class="envelope-wrapper" role="button" tabindex="0" aria-label="اضغط لفتح الدعوة">
+      <div class="envelope-body">
+        <div class="env-fold-left"></div>
+        <div class="env-fold-right"></div>
+        <div class="env-fold-bottom"></div>
+      </div>
+
+      <!-- Flap SVG with delicate embossing -->
+      <svg class="envelope-flap" viewBox="0 0 400 220" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="flapGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#fdfbf7" />
+            <stop offset="100%" stop-color="#ece2d1" />
+          </linearGradient>
+        </defs>
+        <path
+          d="M0,0 L400,0 L400,12 C330,85 260,175 200,192 C140,175 70,85 0,12 Z"
+          fill="url(#flapGrad)"
+          stroke="rgba(198,164,108,0.45)"
+          stroke-width="1.5"
+        />
+        <!-- Decorative engraved curves -->
+        <path
+          d="M36,12 C88,78 138,140 200,162 C262,140 312,78 364,12"
+          fill="none"
+          stroke="rgba(198,164,108,0.42)"
+          stroke-width="1.2"
+        />
+        <path
+          d="M72,14 C112,68 152,118 200,136 C248,118 288,68 328,14"
+          fill="none"
+          stroke="rgba(198,164,108,0.28)"
+          stroke-width="1"
+          stroke-dasharray="4 4"
+        />
+      </svg>
+
+      <!-- Wax Seal Button -->
+      <button
+        type="button"
+        id="open-seal-btn"
+        class="seal-btn wax-seal absolute left-1/2 top-[56%] -translate-x-1/2 -translate-y-1/2 w-[76px] h-[76px] sm:w-[86px] sm:h-[86px] rounded-full flex items-center justify-center z-10 transition-transform duration-300 hover:scale-105"
+      >
+        <span
+          id="seal-initials"
+          dir="ltr"
+          class="font-script text-2xl sm:text-3xl text-[#4a3210] font-semibold tracking-tighter select-none"
+        >
+          HN
+        </span>
+      </button>
+    </div>
+
+    <!-- Prompt text under envelope -->
+    <button
+      id="open-text-btn"
+      type="button"
+      class="mt-8 text-center space-y-1 pulse-text cursor-pointer"
+    >
+      <p dir="ltr" class="font-script text-2xl sm:text-3xl text-[#f6f1e7]">
+        Cliquez ici pour ouvrir votre invitation
+      </p>
+      <p class="font-cairo text-xs sm:text-sm text-[#e7cfa1]/85 tracking-wide">
+        اضغط هنا لفتح الدعوة
+      </p>
+    </button>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- 2. MAIN INVITATION CONTENT (GUEST VIEW)                   -->
+  <!-- ========================================================= -->
+  <div id="main-content" class="min-h-screen velvet-bg relative">
+    <div class="max-w-[460px] sm:max-w-[520px] mx-auto min-h-screen shadow-2xl overflow-hidden bg-[#f6f1e7]">
+
+      <!-- SECTION 0: Music & Gold Vinyl Disc -->
+      <header class="velvet-bg pt-8 pb-6 px-4 text-center relative">
+        <div class="flex flex-col items-center justify-center">
+          <div class="relative w-36 h-24 sm:w-40 sm:h-28 flex items-end justify-center">
+            <!-- Rotating Gold Disc behind sleeve -->
+            <div
+              id="vinyl-disc"
+              class="vinyl-disc w-24 h-24 sm:w-28 sm:h-28 rounded-full absolute top-0 left-1/2 -translate-x-1/2 flex items-center justify-center transition-transform duration-700"
+            >
+              <div class="w-8 h-8 rounded-full bg-[#fdfbf7] border-2 border-[#9e7b42] flex items-center justify-center">
+                <div class="w-2.5 h-2.5 rounded-full" style="background: var(--burgundy);"></div>
+              </div>
+            </div>
+
+            <!-- Ivory Sleeve Card -->
+            <div class="relative z-10 w-32 h-16 sm:w-36 sm:h-[70px] bg-gradient-to-b from-[#fdfbf7] to-[#efe7d8] rounded-t-sm rounded-b-md shadow-xl border border-[#c6a46c]/50 flex items-center justify-center">
+              <span
+                id="disc-initials"
+                dir="ltr"
+                class="font-playfair text-2xl sm:text-3xl font-semibold tracking-widest text-[#9e7b42]"
+              >
+                H&amp;N
+              </span>
+            </div>
+          </div>
+
+          <!-- Music Play Toggle -->
+          <button
+            id="music-toggle-btn"
+            type="button"
+            class="mt-4 inline-flex items-center gap-2 px-5 py-2 rounded-full border border-[#e7cfa1]/40 bg-black/20 hover:bg-black/35 text-[#f6f1e7] transition-all"
+          >
+            <svg id="music-icon-play" class="w-4 h-4 text-[#e7cfa1]" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M8 5v14l11-7z"/>
+            </svg>
+            <svg id="music-icon-pause" class="w-4 h-4 text-[#e7cfa1] hidden" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+            </svg>
+            <span id="music-label" dir="ltr" class="font-script text-xl sm:text-2xl text-[#f6f1e7] leading-none pt-0.5">
+              Cliquez pour écouter la musique
+            </span>
+          </button>
+          <audio id="bg-audio" loop preload="none"></audio>
+        </div>
+      </header>
+
+      <!-- SECTION 1: Arch Card (Basmala, Verse, FR & AR Names) -->
+      <section class="velvet-bg px-3 sm:px-5 pt-2 pb-10">
+        <div class="arch-card ivory-paper px-6 sm:px-9 pt-14 pb-12 text-center relative overflow-hidden">
+          <!-- Subtle inner border arc -->
+          <div class="pointer-events-none absolute inset-3 rounded-t-full border border-[#c6a46c]/30"></div>
+
+          <div class="relative z-10 space-y-5 reveal">
+            <!-- Basmala -->
+            <p class="font-ar-display text-2xl sm:text-3xl text-[#2d1b1e] leading-snug">
+              بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+            </p>
+
+            <!-- Quranic Verse -->
+            <p class="font-ar-body text-[15px] sm:text-base leading-[2] text-[#3a2629] px-1">
+              ﴿ وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ۚ إِنَّ فِي ذَلِكَ لَآيَاتٍ لِّقَوْمٍ يَتَفَكَّرُونَ ﴾
+            </p>
+
+            <div class="w-24 h-px mx-auto bg-gradient-to-r from-transparent via-[#c6a46c] to-transparent my-3"></div>
+
+            <!-- French Section -->
+            <div id="french-block" dir="ltr" class="space-y-3 pt-1">
+              <p class="font-playfair uppercase tracking-[0.22em] text-xs sm:text-sm text-[#4a3538]">
+                LES FAMILLES
+              </p>
+              <p id="view-fr-families" class="font-playfair text-lg sm:text-xl font-semibold text-[#2d1b1e]">
+                Allawa &amp; Mansouri
+              </p>
+              <p class="font-playfair text-xs sm:text-sm text-[#5c4548]">
+                ont la joie de vous inviter au mariage de
+              </p>
+              <h2
+                id="view-fr-couple"
+                class="font-script text-4xl sm:text-5xl leading-tight py-1"
+                style="color: var(--burgundy);"
+              >
+                Hamza &amp; Naima
+              </h2>
+              <p class="font-playfair italic text-xs sm:text-sm text-[#6b5457]">
+                Votre présence sera notre plus belle joie.
+              </p>
+            </div>
+
+            <!-- Ornamental Separator -->
+            <div class="flex items-center justify-center gap-3 py-2">
+              <span class="h-px w-16 bg-[#c6a46c]/55"></span>
+              <span class="w-2 h-2 rotate-45 border border-[#c6a46c]"></span>
+              <span class="h-px w-16 bg-[#c6a46c]/55"></span>
+            </div>
+
+            <!-- Arabic Section -->
+            <div class="space-y-2.5">
+              <p class="font-ar-body text-base sm:text-lg text-[#4a3538]">
+                عائلتا
+              </p>
+              <p id="view-ar-families" class="font-ar-body text-xl sm:text-2xl font-bold text-[#2d1b1e]">
+                منصوري وعلاوة
+              </p>
+              <p class="font-ar-body text-base sm:text-lg text-[#4a3538]">
+                تتشرفان بدعوتكم لحضور زفاف
+              </p>
+              <h2
+                id="view-ar-couple"
+                class="font-ar-display text-4xl sm:text-5xl leading-tight py-1"
+                style="color: var(--burgundy);"
+              >
+                حمزة و نعيمة
+              </h2>
+              <p class="font-ar-body text-base sm:text-lg text-[#5c4548]">
+                حضوركم فرحتنا
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: Countdown (Le grand jour approche) -->
+      <section class="ivory-paper py-10 px-4 text-center border-y border-[#c6a46c]/25">
+        <div class="reveal space-y-5">
+          <div>
+            <p dir="ltr" class="font-script text-3xl sm:text-4xl" style="color: var(--burgundy);">
+              Le grand jour approche
+            </p>
+            <p class="font-cairo text-xs text-[#7a6467] mt-0.5">اقترب اليوم الكبير</p>
+          </div>
+
+          <div dir="ltr" class="flex items-center justify-center gap-2 sm:gap-4 font-playfair" style="color: var(--burgundy);">
+            <div class="text-center min-w-[58px]">
+              <div id="cd-days" class="text-3xl sm:text-4xl font-semibold">00</div>
+              <div class="text-[10px] tracking-[0.18em] text-[#6d585b] mt-1 font-cairo">JOURS</div>
+            </div>
+            <span class="text-2xl -mt-5 opacity-60">:</span>
+            <div class="text-center min-w-[54px]">
+              <div id="cd-hours" class="text-3xl sm:text-4xl font-semibold">00</div>
+              <div class="text-[10px] tracking-[0.18em] text-[#6d585b] mt-1 font-cairo">HEURES</div>
+            </div>
+            <span class="text-2xl -mt-5 opacity-60">:</span>
+            <div class="text-center min-w-[54px]">
+              <div id="cd-minutes" class="text-3xl sm:text-4xl font-semibold">00</div>
+              <div class="text-[10px] tracking-[0.18em] text-[#6d585b] mt-1 font-cairo">MIN</div>
+            </div>
+            <span class="text-2xl -mt-5 opacity-60">:</span>
+            <div class="text-center min-w-[54px]">
+              <div id="cd-seconds" class="text-3xl sm:text-4xl font-semibold">00</div>
+              <div class="text-[10px] tracking-[0.18em] text-[#6d585b] mt-1 font-cairo">SEC</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: Event Info Strip (Burgundy 3 Columns) -->
+      <section class="velvet-bg py-10 px-4 text-[#f6f1e7]">
+        <div class="grid grid-cols-3 gap-2 sm:gap-4 text-center reveal">
+          <!-- Date -->
+          <div class="space-y-2.5 px-1">
+            <div class="w-11 h-11 mx-auto rounded-full bg-[#e7cfa1]/15 border border-[#e7cfa1]/40 flex items-center justify-center">
+              <svg class="w-5 h-5 text-[#e7cfa1]" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5"/>
+              </svg>
+            </div>
+            <p id="view-event-date" dir="ltr" class="font-cairo text-[11px] sm:text-xs font-semibold leading-snug text-[#fdfbf7]">
+              SAMEDI<br/>3 Avril 2026
+            </p>
+          </div>
+
+          <!-- Venue -->
+          <div class="space-y-2.5 px-1 border-x border-[#e7cfa1]/20">
+            <div class="w-11 h-11 mx-auto rounded-full bg-[#e7cfa1]/15 border border-[#e7cfa1]/40 flex items-center justify-center">
+              <svg class="w-5 h-5 text-[#e7cfa1]" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                <path stroke
