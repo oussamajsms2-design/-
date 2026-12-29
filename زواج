@@ -1,0 +1,276 @@
+```html
+<!-- ... existing code ... -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>دعوة زفاف | Oussama &amp; Aida</title>
+
+  <!-- Tailwind CSS -->
+<!-- ... existing code ... -->
+        <span
+          id="seal-initials"
+          dir="ltr"
+          class="font-script text-2xl sm:text-3xl text-[#4a3210] font-semibold tracking-tighter select-none"
+        >
+          O A
+        </span>
+      </button>
+    </div>
+<!-- ... existing code ... -->
+            <div class="relative z-10 w-32 h-16 sm:w-36 sm:h-[70px] bg-gradient-to-b from-[#fdfbf7] to-[#efe7d8] rounded-t-sm rounded-b-md shadow-xl border border-[#c6a46c]/50 flex items-center justify-center">
+              <span
+                id="disc-initials"
+                dir="ltr"
+                class="font-playfair text-2xl sm:text-3xl font-semibold tracking-widest text-[#9e7b42]"
+              >
+                O&amp;A
+              </span>
+            </div>
+          </div>
+<!-- ... existing code ... -->
+            <!-- French Section -->
+            <div id="french-block" dir="ltr" class="space-y-3 pt-1">
+              <p class="font-playfair uppercase tracking-[0.22em] text-xs sm:text-sm text-[#4a3538]">
+                LES FAMILLES
+              </p>
+              <p id="view-fr-families" class="font-playfair text-lg sm:text-xl font-semibold text-[#2d1b1e]">
+                Medjrab &amp; djaghdir
+              </p>
+              <p class="font-playfair text-xs sm:text-sm text-[#5c4548]">
+                ont la joie de vous inviter au mariage de
+              </p>
+              <h2
+                id="view-fr-couple"
+                class="font-script text-4xl sm:text-5xl leading-tight py-1"
+                style="color: var(--burgundy);"
+              >
+                Oussama &amp; Aida
+              </h2>
+              <p class="font-playfair italic text-xs sm:text-sm text-[#6b5457]">
+                Votre présence sera notre plus belle joie.
+              </p>
+            </div>
+
+            <!-- Ornamental Separator -->
+            <div class="flex items-center justify-center gap-3 py-2">
+              <span class="h-px w-16 bg-[#c6a46c]/55"></span>
+              <span class="w-2 h-2 rotate-45 border border-[#c6a46c]"></span>
+              <span class="h-px w-16 bg-[#c6a46c]/55"></span>
+            </div>
+
+            <!-- Arabic Section -->
+            <div class="space-y-2.5">
+              <p class="font-ar-body text-base sm:text-lg text-[#4a3538]">
+                عائلتا
+              </p>
+              <p id="view-ar-families" class="font-ar-body text-xl sm:text-2xl font-bold text-[#2d1b1e]">
+                عائلة العريس و عائلة العروس
+              </p>
+              <p class="font-ar-body text-base sm:text-lg text-[#4a3538]">
+                تتشرفان بدعوتكم لحضور زفاف
+              </p>
+              <h2
+                id="view-ar-couple"
+                class="font-ar-display text-4xl sm:text-5xl leading-tight py-1"
+                style="color: var(--burgundy);"
+              >
+                أسامة و عايدة
+              </h2>
+              <p class="font-ar-body text-base sm:text-lg text-[#5c4548]">
+                حضوركم فرحتنا
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+<!-- ... existing code ... -->
+          <!-- Date -->
+          <div class="space-y-2.5 px-1">
+            <div class="w-11 h-11 mx-auto rounded-full bg-[#e7cfa1]/15 border border-[#e7cfa1]/40 flex items-center justify-center">
+              <svg class="w-5 h-5 text-[#e7cfa1]" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5"/>
+              </svg>
+            </div>
+            <p id="view-event-date" class="font-cairo text-[11px] sm:text-xs font-semibold leading-snug text-[#fdfbf7]">
+              السبت 20 أوت 2027
+            </p>
+          </div>
+
+          <!-- Venue -->
+          <div class="space-y-2.5 px-1 border-x border-[#e7cfa1]/20">
+            <div class="w-11 h-11 mx-auto rounded-full bg-[#e7cfa1]/15 border border-[#e7cfa1]/40 flex items-center justify-center">
+              <svg class="w-5 h-5 text-[#e7cfa1]" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/>
+              </svg>
+            </div>
+            <p id="view-venue" class="font-cairo text-[11px] sm:text-xs font-semibold leading-snug text-[#fdfbf7]">
+              bouchtata Mahmoud.skikda
+            </p>
+          </div>
+
+          <!-- Time -->
+          <div class="space-y-2.5 px-1">
+            <div class="w-11 h-11 mx-auto rounded-full bg-[#e7cfa1]/15 border border-[#e7cfa1]/40 flex items-center justify-center">
+              <svg class="w-5 h-5 text-[#e7cfa1]" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+            </div>
+            <p id="view-time" dir="ltr" class="font-cairo text-[11px] sm:text-xs font-semibold leading-snug text-[#fdfbf7]">
+              16:00
+            </p>
+          </div>
+        </div>
+      </section>
+<!-- ... existing code ... -->
+          <!-- Open in Google Maps Button -->
+          <a
+            id="view-map-link"
+            href="https://maps.app.goo.gl/YVyBsabZYu4cqrrry8?g_st=ac"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2.5 group px-6 py-2.5 rounded-full bg-white/80 border border-[#c6a46c]/50 shadow-sm hover:shadow-md transition-all"
+          >
+<!-- ... existing code ... -->
+      <!-- SECTION 6: Footer -->
+      <footer class="ivory-paper pt-4 pb-12 px-5 text-center border-t border-[#c6a46c]/20">
+        <p id="footer-initials" dir="ltr" class="font-script text-4xl sm:text-5xl" style="color: var(--burgundy);">
+          O&amp;A
+        </p>
+        <p id="footer-date" dir="ltr" class="font-playfair text-sm tracking-widest text-[#5c4548] mt-1">
+          20.08.2027
+        </p>
+        <p class="font-playfair text-xs uppercase tracking-[0.28em] font-semibold mt-2" style="color: var(--burgundy);">
+          L'invité
+        </p>
+        <p class="font-ar-body text-sm text-[#7a6467] mt-1">نتشرف بحضوركم</p>
+      </footer>
+<!-- ... existing code ... -->
+  <script>
+    (function () {
+      const STORAGE_KEY = 'burgundy_wedding_invite_v2';
+      const AUTH_KEY = 'burgundy_wedding_owner_auth';
+      const ALLOWED_FONTS = [
+        '"Aref Ruqaa", serif',
+        '"Amiri", serif',
+        '"Cairo", sans-serif',
+      ];
+
+      const DEFAULTS = {
+        pin: '1234',
+        theme: 'burgundy',
+        arFont: '"Aref Ruqaa", serif',
+        showFrench: true,
+        showNotes: true,
+        sealInitials: 'O A',
+        discInitials: 'O&A',
+        frFamilies: 'Medjrab & djaghdir',
+        frCouple: 'Oussama & Aida',
+        arFamilies: 'عائلة العريس و عائلة العروس',
+        arCouple: 'أسامة و عايدة',
+        eventIso: '2027-08-20T16:00',
+        dateText: 'السبت 20 أوت 2027',
+        footerDate: '20.08.2027',
+        time: '16:00',
+        venue: 'bouchtata Mahmoud.skikda',
+        mapLink: 'https://maps.app.goo.gl/YVyBsabZYu4cqrrry8?g_st=ac',
+        photo1: 'https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=600&q=80',
+        photo2: 'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=600&q=80',
+        musicUrl: '',
+        note1: 'جنة الأطفال منازلهم',
+        note2: 'ممنوع التصوير',
+        note3: 'الرجاء حضور المدعوين فقط',
+      };
+
+      function sanitizeFont(fontValue) {
+        if (typeof fontValue !== 'string') return DEFAULTS.arFont;
+        const cleaned = fontValue.replace(/["']/g, '').trim().toLowerCase();
+        if (cleaned.includes('aref ruqaa')) return '"Aref Ruqaa", serif';
+        if (cleaned.includes('amiri')) return '"Amiri", serif';
+        if (cleaned.includes('cairo')) return '"Cairo", sans-serif';
+        return ALLOWED_FONTS.includes(fontValue) ? fontValue : DEFAULTS.arFont;
+      }
+
+      function normalizeState(rawState) {
+        const merged = { ...DEFAULTS, ...(rawState || {}) };
+        // منع تسريب رمز PIN أو صلاحيات المالك من الرابط العام
+        delete merged.pin;
+        merged.pin = DEFAULTS.pin;
+        merged.arFont = sanitizeFont(merged.arFont);
+        merged.theme = ['burgundy', 'emerald', 'navy'].includes(merged.theme)
+          ? merged.theme
+          : DEFAULTS.theme;
+        if (typeof merged.mapLink === 'string' && !/^https?:\/\//i.test(merged.mapLink.trim())) {
+          merged.mapLink = DEFAULTS.mapLink;
+        }
+        return merged;
+      }
+
+      function encodeHash(obj) {
+        try {
+          const { pin, ...pub } = normalizeState(obj);
+          const bytes = new TextEncoder().encode(JSON.stringify(pub));
+          let bin = '';
+          bytes.forEach((b) => (bin += String.fromCharCode(b)));
+          return '#invite=' + encodeURIComponent(btoa(bin));
+        } catch (e) {
+          return '';
+        }
+      }
+
+      function decodeHash() {
+        try {
+          const h = window.location.hash || '';
+          if (!h.startsWith('#invite=')) return null;
+          const rawEncoded = h.slice(8).trim();
+          if (!rawEncoded) return null;
+          // إصلاح المسافات التي قد تتحول من + أثناء النسخ أو المشاركة
+          const normalizedB64 = decodeURIComponent(rawEncoded).replace(/ /g, '+');
+          const bin = atob(normalizedB64);
+          const bytes = new Uint8Array(bin.length);
+          for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+          const decodedText = new TextDecoder().decode(bytes);
+          return JSON.parse(decodedText);
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function loadState() {
+        const fromHash = decodeHash();
+        if (fromHash) return normalizeState(fromHash);
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) return normalizeState(JSON.parse(raw));
+        } catch (e) {}
+        return normalizeState(DEFAULTS);
+      }
+
+      let state = loadState();
+      let unlocked = sessionStorage.getItem(AUTH_KEY) === '1';
+
+      function save() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+<!-- ... existing code ... -->
+      function render() {
+        document.documentElement.setAttribute('data-theme', state.theme || 'burgundy');
+        document.documentElement.style.setProperty('--ar-display-font', sanitizeFont(state.arFont));
+
+        document.getElementById('seal-initials').textContent = state.sealInitials;
+<!-- ... existing code ... -->
+      window.addEventListener('hashchange', () => {
+        const fromHash = decodeHash();
+        if (fromHash) {
+          state = normalizeState(fromHash);
+          render();
+          syncInputs();
+        }
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
+```
